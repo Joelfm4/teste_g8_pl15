@@ -12,6 +12,8 @@ class SimulacaoTest {
         return new Simulacao(new Bola(3.0, 5.9, 0.0, 0.0));
     }
 
+
+
     @Test
     void posicaoInicial() {
         Simulacao simulacao = novaSimulacao();
@@ -20,6 +22,8 @@ class SimulacaoTest {
         assertEquals(3.0, bola.getX(), EPS);
         assertEquals(5.9, bola.getY(), EPS);
     }
+
+
 
     @Test
     void ficaDentroDosLimites() {
@@ -33,4 +37,6 @@ class SimulacaoTest {
         assertTrue(bola.getY() >= Simulacao.RAIO, "y abaixo do limite: " + bola.getY());
         assertTrue(bola.getY() <= Simulacao.ALTURA - Simulacao.RAIO, "y acima do limite: " + bola.getY());
     }
+
+
 }

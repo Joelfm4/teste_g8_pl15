@@ -47,7 +47,7 @@ public class Simulacao {
      * @param dt duração do passo, em segundos
      */
     public void passo(double dt) {
-        bola.acelerar(GRAVIDADE, 0.0);
+        bola.acelerar(GRAVIDADE, dt);
         bola.mover(dt);
         ressaltar();
     }
@@ -57,6 +57,7 @@ public class Simulacao {
      * mantendo apenas uma fração da velocidade (COEFICIENTE_RESTITUICAO).
      */
     private void ressaltar() {
+
         if (bola.getX() < RAIO) {
             bola.setPosicao(RAIO, bola.getY());
             bola.setVelocidade(-bola.getVx(), bola.getVy());
@@ -64,12 +65,18 @@ public class Simulacao {
             bola.setPosicao(LARGURA - RAIO, bola.getY());
             bola.setVelocidade(-bola.getVx(), bola.getVy());
         }
+
         if (bola.getY() < RAIO) {
+
             bola.setPosicao(bola.getX(), RAIO);
             bola.setVelocidade(bola.getVx(), -bola.getVy() * COEFICIENTE_RESTITUICAO);
+
         } else if (bola.getY() > ALTURA - RAIO) {
+
             bola.setPosicao(bola.getX(), ALTURA - RAIO);
             bola.setVelocidade(bola.getVx(), -bola.getVy());
+
         }
+
     }
 }
